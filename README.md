@@ -64,6 +64,8 @@ The two specialist skills are updated to Joey's **2.0 release** ([upgrade video]
 
 Also new in 2.0: **Mode 0 face locks** for new characters (Banana Pro single-pass default, GPT-2 high-fidelity option, Soul Cinema two-pass iteration path), **outfit replacement** two-reference swaps, the **Capture Realism block** (the anti-plastic / anti-contrast physics engine in every Seedance prompt), **`@imageN` reference tags** matching numbered upload order in Seedance, a ten-block labeled Seedance prompt structure, and density discipline (280–400 words single-shot — shorter prompts render better).
 
+**Hero prompts from Joey's OUR TURN production** — written by the 2.0 skills and used in the actual video — are mirrored in [`docs/sample-prompts.md`](docs/sample-prompts.md), along with his "real expectations" notes (you'll still regenerate, just 2–3 takes instead of 8–10; hit rate scales with prep). Paste them into Higgsfield, swap your references in, study the structure.
+
 ---
 
 ## Scope — what this is and what it isn't
