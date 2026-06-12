@@ -546,8 +546,8 @@ Common severities:
 For each clip, check against its assigned mode in `shot-list.md`:
 
 - [ ] Does the camera movement match the mode? (M1 has slight handheld breath; M2 is locked or slow push; M3 is shaky throughout; M4 is mixed pit-photographer + orbital; M5 is locked or extremely slow.)
-- [ ] Does the lens character match? (Anamorphic flares + oval bokeh for M1/M3/M4; spherical Cooke warmth for M2.)
-- [ ] Does the grade match? (Teal-amber M1; saturated editorial M2; gritty 250D M3; desaturated cool with warm bloom M4; palette-driven M5.)
+- [ ] Does the lens character match? (Vintage 2x anamorphic character — oval bokeh, streak flares — for M1/M3/M4/M5; clean spherical character with natural round bokeh for M2.)
+- [ ] Does the grade match? (Teal-amber M1; saturated editorial M2; gritty color-negative with heavier low-light grain M3; desaturated cool with warm bloom M4; palette-driven M5.)
 - [ ] Atmospheric detail match? (Haze in M3/M4; clean in M2; weathered material in M5.)
 
 Common severities:
@@ -573,7 +573,7 @@ For each clip and each kept image:
 - [ ] Fabric: weave detail, weight, drape — or smooth-paint surface?
 - [ ] Eyes: real reflection, moisture, iris depth — or flat / glassy?
 - [ ] Jewelry: real metal surface detail — or generic shiny material?
-- [ ] Grain: visible Kodak Vision3-type grain — or scrubbed clean?
+- [ ] Grain: visible fine 35mm color-negative film-style grain — or scrubbed clean?
 - [ ] Halation on highlights — or hard-edged digital highlights?
 - [ ] Overall: photographic feel — or CGI / rendered / Instagram-ad sharpness?
 

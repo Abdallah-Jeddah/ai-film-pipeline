@@ -14,7 +14,7 @@ Top to bottom:
 
 1. **Start Frame** *(left, "Animate an image")* — drop an image here when you want the video to start from that exact frame and animate forward. Most shots in this pipeline don't use this — we use **Reference mode** (covered below) for character / environment / prop anchoring instead. Leave Start Frame empty unless the orchestrator specifically tells you to animate from a still.
 2. **End Frame** *(right, "How video ends," optional)* — drop an image here when you want the video to end on that exact frame. Useful for locking a final beat (a hero pose, a logo reveal, a specific look). Optional and rarely needed.
-3. **Prompt field** *("Describe the video you want to generate…")* — this is where the Seedance prompt from `cinema-worldbuilder` goes. Paste the entire single-paragraph prompt the orchestrator gives you, exactly as written, including the Style & Mood / Dynamic / Static labels and the hex palette if one is locked. Don't edit it down — `cinema-worldbuilder` writes prompts that fit Seedance's input budget.
+3. **Prompt field** *("Describe the video you want to generate…")* — this is where the Seedance prompt from `cinema-worldbuilder` goes. Paste the entire code block the specialist delivers, exactly as written — all ten labeled blocks (Scene & Mood → Camera Capture) and the inline `@imageN` tags, which map to the reference images attached in the numbered order from the delivery's reference list. Don't edit it down — `cinema-worldbuilder` writes prompts that fit Seedance's input budget.
 4. **Bottom toolbar** *(left to right)* — the seven controls below. Each is a pill you click to open.
 
 ## The bottom toolbar — every per-shot setting
@@ -23,7 +23,7 @@ Top to bottom:
 
 > 📊 **Seedance 2.0** ← click this if it shows a different model.
 
-This is the video model. **Always confirm it's set to Seedance 2.0** before generating — every prompt in this pipeline is written for Seedance 2.0's specific grammar (Style & Mood / Dynamic / Static labels, the photoreal stack, the cinema-mode camera language). If ArtCraft has defaulted to a different model, click and switch.
+This is the video model. **Always confirm it's set to Seedance 2.0** before generating — every prompt in this pipeline is written for Seedance 2.0's specific grammar (the ten labeled blocks from Scene & Mood through Camera Capture, `@imageN` reference tags, the cinema-mode camera language). If ArtCraft has defaulted to a different model, click and switch.
 
 ### 16:9 (Wide) — aspect ratio
 

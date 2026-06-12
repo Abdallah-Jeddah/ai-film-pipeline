@@ -89,4 +89,4 @@ For each additional look (festival, press, casual, sleepwear, etc.), copy a bloc
 
 - **Shots this character appears in:** see `shot-list.md` for filter by character.
 - **Other characters seen with:** [list working names of groupmates / co-stars]
-- **Voice / dialogue notes:** [tonal register — dry, flat, warm, sharp; never written into prompts but useful for dialogue lines inside Static Description]
+- **Voice / dialogue notes:** [tonal register — dry, flat, warm, sharp; never written into prompts but useful for dialogue lines physically spoken in frame (Movement / Sound Bed blocks)]

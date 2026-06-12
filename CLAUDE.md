@@ -31,9 +31,9 @@ In claude.ai you cannot run shell scripts and cannot auto-install dependencies. 
 
 ### The two specialists (compose prompts)
 
-- **`banana-pro-director`** — image prompt director for Higgsfield's Banana Pro (Nano Banana Pro), Soul Cinema, and GPT-2. Owns: single-image character outfits on white seamless, 6-panel character sheets, scene plates (with or without characters), GPT-2 face/chest-up detail. Enforces the locked photoreal stack. Never names. Never brands. Pre-prompt confirmation on every prompt.
+- **`banana-pro-director`** (2.0) — image prompt director for Higgsfield's Banana Pro (Nano Banana Pro), Soul Cinema, and GPT-2. Owns: Mode 0 face locks for new characters (Banana Pro single-pass default / GPT-2 high-fidelity / Soul Cinema two-pass), single-image character outfits on mid-gray seamless (white only on explicit request), 6-panel character sheets, scene plates (with or without characters), GPT-2 face/chest-up detail, Mode 5 outfit replacement swaps. Enforces the locked cinema stack with volumetric atmospheric depth baked in. Never names. Never brands — including camera gear (behavior language only). Pre-prompt confirmation on every prompt.
 
-- **`cinema-worldbuilder`** — Seedance video prompt director. Five cinema modes (M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric), each with locked camera/lens/movement/filtration/grade. Diegetic audio only (no music, no lyrics). Single-paragraph output with inline Style & Mood / Dynamic / Static labels. Runtime always asked, never defaulted.
+- **`cinema-worldbuilder`** (Pro 2.0) — Seedance video prompt director. Five cinema modes (M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric), each with locked behavior-described capture/lens/movement/diffusion/grade. Diegetic audio only (no music, no lyrics). Output is a three-part delivery: numbered reference list (attach in Seedance in that exact order), bolded title line with runtime, and a code block of ten labeled blocks in locked order (Scene & Mood → Frame Map → Subject Lock → Cross-Frame Rules → Movement → Last Frame → World Plate → Sound Bed → Capture Realism → Camera Capture) with inline `@image1`–`@image9` tags. Density discipline: 280–400 words single-shot, never over 600 multi-shot. Runtime always asked, never defaulted.
 
 ### The two orchestrators (lead the user)
 
@@ -48,7 +48,7 @@ In claude.ai you cannot run shell scripts and cannot auto-install dependencies. 
 | Stage | Tool | Notes |
 |---|---|---|
 | Image generation host (recommended default) | **ChatGPT Plus** (~$20/mo flat) | Practically unlimited generations within rate limits, identity-preserving edits (drop in a character image, ask "make a 6-panel sheet of this person" — face stays intact), conversational refinement, real-photo inspiration uploads. Saves substantial Higgsfield credits for the entire image phase. Same banana-pro-director prompt grammar works here directly. |
-| Character faces (Higgsfield path) | Soul Cinema (Soul Cast) | One ultra-prompt can handle face + base look in one shot. Regenerate freely — Soul is unlimited. Use as fallback when ChatGPT refuses content. |
+| Character face locks (Higgsfield path, Mode 0) | Nano Banana Pro single-pass (default) · GPT-2 (highest fidelity, more credits, chest-up only) · Soul Cinema two-pass (cheap iteration, then Banana Pro lock) | Face locked first on mid-gray seamless with the baseline wardrobe — identity only, no outfit styling. Joey found Banana Pro handles most character renders; GPT-2 earns its credits on tricky identity markers. |
 | Outfits / fuses / merges (Higgsfield path) | Nano Banana Pro | Use for compositing a face ref + outfit ref. Heavier credit cost — prefer ChatGPT when possible. |
 | Multi-angle sheet (Higgsfield path) | Banana Pro 6-panel | Fallback only. ChatGPT's identity-preserving edit is dramatically more reliable for this step — Banana Pro often drifts faces panel-to-panel and forces multiple rerolls. |
 | Environments / props / creatures | ChatGPT (preferred) or Banana Pro Mode 3B (fallback) | Build as pure-environment plates first, then composite humans in later. Upload real-world inspiration photos when the location/prop exists in reality — ground-truth lock at zero generation credits. |
@@ -114,7 +114,7 @@ For **multi-panel reference grids built from real photos**, the same rule applie
 
 ### When AI generation IS the right choice
 
-- **Original characters** — your specific creative person who doesn't exist in the real world. Soul Cinema ultra-prompt is the right tool here.
+- **Original characters** — your specific creative person who doesn't exist in the real world. The banana-pro-director Mode 0 face lock is the right tool here (Banana Pro single-pass default; Soul Cinema two-pass for cheap iteration).
 - **Fictional or stylized environments** — alien planets, cyberpunk corridors, near-future versions of real cities, anything in the world you're inventing for the film
 - **Hero props that don't exist** — the alien creature, the bespoke prop, the imagined vehicle
 - **When real photos don't match your specific creative vision** — e.g. a real M5 photographed in studio lighting, but you want it in a cinematic editorial register that no real photo captures
@@ -137,9 +137,13 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
 - **No real brand names** — "three-stripe athletic sneakers," not the brand. Internal chat is fine; prompt body is brand-neutral.
 - **Age-blind** — no "young," "teen," "middle-aged." Describe by build, role, and clothing.
 - **Every prompt is standalone.** Higgsfield has no memory between generations. Re-state the world every time.
-- **Photoreal default.** Real skin texture, individual hair strands, fabric weave, film emulation. The skill files have the canonical block.
+- **Photoreal default.** Real skin texture, individual hair strands, fabric weave, film-look grain. The skill files have the canonical cinema stack.
+- **No camera/gear brand names in prompts.** Describe the look by behavior — "wide-latitude cinema capture, vintage 2x anamorphic character, color-negative film rendition with fine 35mm grain" — never ARRI/Kodak/Panavision model names.
+- **Mid-gray seamless is the locked default backdrop** for all character work (face locks, outfit plates, 6-panel sheets, prop sheets). White is explicit-request only.
+- **Volumetric depth is default-on.** Atmosphere suspended between planes — haze, particulate, atmospheric falloff — in every prompt that has planes to separate. The primary lever against flat plastic AI output.
 - **No music language in Seedance prompts.** Only diegetic audio in the video prompt itself. Music is layered later from Suno.
 - **No aspect ratios written into prompts.** The user sets aspect in the Higgsfield UI.
+- **Seedance references attach in numbered order.** cinema-worldbuilder's delivery lists references 1–9; they're attached in the Seedance UI in that exact order, matching the `@imageN` tags inside the prompt.
 
 ## What lives where
 

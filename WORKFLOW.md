@@ -20,11 +20,11 @@ For each recurring character:
 
 1. **Develop or upload reference.** Either describe them to the `banana-pro-director` skill (Step 0 free-form character development), or upload an existing image and have the skill mirror back a locked spec. Iterate until the user confirms.
 
-2. **Build the base look in Soul Cinema with one ultra-prompt.** Face + base outfit in a single generation, white seamless backdrop. Regenerate until the face *is* the character. Soul Cinema is unlimited — use it. The K-Pop project ran 10–20 generations per member at this stage.
+2. **Run the Mode 0 face lock (mid-gray seamless backdrop).** Identity only — locked baseline wardrobe, no outfit styling yet. Tool fork: **Banana Pro single-pass** (the default — balanced fidelity), **GPT-2 single-pass** (highest fidelity, higher credits), or **Soul Cinema two-pass** (throw cheap variations at the wall, then lock the winner with a Banana Pro 3:4 pass — the descendant of the K-Pop project's 10–20-reroll exploration). Regenerate until the face *is* the character. The locked face card anchors everything downstream.
 
-3. **Lock the character sheet (Banana Pro 6-panel).** Once one base image truly reads as the character, run a 6-panel multi-angle sheet against it. This is the canonical reference everything downstream pulls from.
+3. **Build the base outfit (Mode 1), then lock the character sheet (Banana Pro 6-panel).** Outfit on the locked face, mid-gray seamless. Once the base outfit reference reads right, run a 6-panel multi-angle sheet against it. This is the canonical reference everything downstream pulls from.
 
-4. **Build the other looks.** Use the character sheet as Reference Image 1, design the new outfit as a separate Soul Cinema generation on a neutral model (Mode 1B), then composite. Common pattern from the breakdown: four looks per character —
+4. **Build the other looks.** Use the character sheet as Reference Image 1, design the new outfit as a separate Soul Cinema generation on a neutral model (Mode 1B), then composite — or use Mode 5 outfit replacement when the outfit already exists as an image. Common pattern from the breakdown: four looks per character —
    - Base identity (loungewear / personal style)
    - Battle suit / hero suit, helmet on
    - Battle suit, helmet off
@@ -44,7 +44,7 @@ For each environment from Phase 0:
 
 For creatures and hero props (alien creatures, arcade machines, vehicles, weapons):
 
-4. **Build a creature/prop reference sheet** (6-panel against white seamless, product-render lighting).
+4. **Build a creature/prop reference sheet** (6-panel against mid-gray seamless, product-render lighting).
 5. **Log in `templates/prop-bible.md`.**
 
 ## Phase 3 — Story flow lock
@@ -63,8 +63,8 @@ This phase is what separates a film from "the sickest poster of all time." The H
 
 For each shot in the shot list:
 
-1. **Feed the scene + references into `cinema-worldbuilder`** on claude.ai. Confirm runtime explicitly. Confirm the 5-line pre-prompt summary.
-2. **Paste the prompt into Seedance.** Attach the same reference images in the Higgsfield UI.
+1. **Feed the scene + references into `cinema-worldbuilder`** on claude.ai. Confirm runtime explicitly. Confirm the bulleted pre-prompt check (references first, runtime last).
+2. **Paste the prompt into Seedance.** Attach the reference images in the Higgsfield UI **in the exact numbered order from the delivery's reference list** — the `@image1`–`@image9` tags inside the prompt map to that order (Seedance caps at 9 references).
 3. **Generate. Review.** If it lands, log it in `templates/generation-log.md` with the prompt, references used, and the result filename.
 4. **If it misses, iterate.** Small adjustments don't need a full re-prompt — the skill skips the pre-prompt check on minor iterations.
 

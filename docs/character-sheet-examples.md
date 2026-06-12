@@ -21,13 +21,13 @@ This is the locked 6-panel character sheet for the driver character in the [BMW 
 
 **Why it works:**
 - Same person across all six cells. Face, build, hair, and outfit don't drift.
-- Same pure-white seamless backdrop in every panel — identity stays locked when the environment is locked.
-- Same three-point lighting in every panel. Lighting is half of identity perception in photoreal work.
+- Same seamless backdrop in every panel — identity stays locked when the environment is locked. (This example predates the 2.0 update and was built on white; **new sheets should use mid-gray seamless** — it lowers subject-to-background contrast, which means cleaner edges and less plastic when the sheet seeds video work.)
+- Same uniform lighting in every panel. Lighting is half of identity perception in photoreal work.
 - Each panel is composed within its cell as if it were its own shot, not a crop of a wider frame.
 
-**How it was made:** locked base reference image (Step 2.2) + the simple ChatGPT identity-preserving prompt at Step 2.3:
+**How it was made:** locked base reference image (Step 2.2) + the simple ChatGPT identity-preserving prompt at Step 2.3 (updated here to the 2.0 mid-gray default):
 
-> *"Create a 6 panel character sheet out of this character, showing different angles — full body front, 3/4 turn, back, waist-up portrait, hands close-up, and face close-up. Do not change how the character looks at all — keep the same face, build, hair, skin tone, outfit, and proportions. Single horizontal 16:9 frame, 3-column × 2-row grid, clean white seamless backdrop, soft three-point lighting."*
+> *"Create a 6 panel character sheet out of this character, showing different angles — full body front, full body back, left side-profile close headshot, right side-profile close headshot, front face close headshot, and one detail close-up (nails, jewelry, or held prop). Do not change how the character looks at all — keep the same face, build, hair, skin tone, outfit, and proportions. Single horizontal 16:9 frame, 3-column × 2-row grid, even neutral mid-gray seamless backdrop, soft diffused lighting, matte skin with no shine."*
 
 Three attempts in ChatGPT — locked on the second try.
 

@@ -27,12 +27,12 @@
 **This is the only section you need to read to start using the project.** GitHub is built for developers, and it shows — the file listings, the green buttons, the talk of clones and pull requests. **You can ignore all of it.** The only piece of information you actually need is the link to this page:
 
 ```
-https://github.com/A0339x/ai-film-pipeline
+https://github.com/Gregory-Esman/ai-film-pipeline
 ```
 
 Open the **Claude desktop app** in **Cowork mode** (or run `claude` in your terminal if you're already comfortable there), start a new task, and paste a message like:
 
-> *Hey, I want to use this https://github.com/A0339x/ai-film-pipeline to help me create a promotional BMW commercial featuring the new BMW M5 2026. Please download this repo, check out the CLAUDE.md file, get up to speed, and lead me through the creation of my commercial!*
+> *Hey, I want to use this https://github.com/Gregory-Esman/ai-film-pipeline to help me create a promotional BMW commercial featuring the new BMW M5 2026. Please download this repo, check out the CLAUDE.md file, get up to speed, and lead me through the creation of my commercial!*
 
 Swap "promotional BMW commercial featuring the new BMW M5 2026" for whatever you actually want to make — a music video, a short film, a brand spot, a perfume teaser, anything. The orchestrator clones the repo, reads `CLAUDE.md`, follows the workflow, and starts asking you the right questions one at a time.
 
@@ -54,6 +54,18 @@ Built on top of two original skills by **Joey** (the creator of the AI-built K-P
 
 ---
 
+## What's new — the 2.0 specialist skills
+
+The two specialist skills are updated to Joey's **2.0 release** ([upgrade video](https://youtu.be/4TXaAnittHs) · [write-up](https://pyrite-mallow-3b0.notion.site/The-Claude-skills-that-run-my-AI-Cinema-workflow-got-an-UPGRADE-Here-s-Why-36d49da027d780ff928ef70a16148369)). Three changes moved the needle most:
+
+1. **Volumetric depth in every frame.** The biggest AI tell is flat air. Both skills now bake atmospheric language — haze density, particulate, light shafts, atmospheric falloff between subject and background — into every prompt by default. This is the single biggest jump toward *photographed, not generated*.
+2. **Mid-gray seamless replaces white for character builds.** Pure white blows out face edges, kicks bounce light into the jaw, and bakes in the pasted-on plastic look when the character later seeds video. Mid-gray gives the model a value to read skin against. Gray is now the locked default; white is explicit-request only.
+3. **Cameras described by behavior, not brand names.** No more "ARRI Alexa 35 + Kodak Vision3 250D" — the model pattern-matches the vibe, not the gear. Prompts now write the look itself: "wide-latitude cinema capture, vintage 2x anamorphic character at a wide aperture, oval bokeh, color-negative film rendition with fine 35mm grain."
+
+Also new in 2.0: **Mode 0 face locks** for new characters (Banana Pro single-pass default, GPT-2 high-fidelity option, Soul Cinema two-pass iteration path), **outfit replacement** two-reference swaps, the **Capture Realism block** (the anti-plastic / anti-contrast physics engine in every Seedance prompt), **`@imageN` reference tags** matching numbered upload order in Seedance, a ten-block labeled Seedance prompt structure, and density discipline (280–400 words single-shot — shorter prompts render better).
+
+---
+
 ## Scope — what this is and what it isn't
 
 **This is the pre-production and asset-generation pipeline.** It gets you everything you need to assemble a finished film: locked character sheets, environment plates, hero prop sheets, Seedance video clips, an original Suno music track, a title card, and a full shot list and generation log to organize it all.
@@ -67,7 +79,7 @@ Think of it as the difference between a production crew and a post-production ed
 A complete operating system for the *creation* side of AI video projects in Higgsfield:
 
 - **Character consistency across hundreds of generations.** Lock a character once, reuse forever. The skills enforce naming discipline, locked photoreal stacks, and 6-panel reference sheets that keep faces from drifting by Shot 3.
-- **Cinema-grade camera grammar.** Five locked cinema modes (Narrative / Studio / Action / Performance / Atmospheric), each with its own ARRI body, lens stack, filtration, and Kodak film emulation grade. Prompts come out looking like they were shot, not rendered.
+- **Cinema-grade camera grammar.** Five locked cinema modes (Narrative / Studio / Action / Performance / Atmospheric), each with its own capture register, lens character, movement, diffusion, and grade — described by behavior, never by gear brand names. Prompts come out looking like they were shot, not rendered.
 - **Credit savings by design.** Pitfall flags fire before you generate shots that won't earn — character not locked, runtime overshoot past Seedance's 15s reliability window, mode mismatch, music language leaking into video prompts, brand contamination. The source production team burned ~7,500 credits on their first project; their post-mortem said they could have done it in 3,000 with this workflow in hand.
 - **Guided pipeline for first-timers, lean iterative loop for pros.** Two operating modes per skill, switchable mid-project. Newbies get walked through seven structured phases. Pros run a five-step iterative loop with just-in-time builds.
 - **QC before ship.** A dedicated skill audits the project against locked bibles — eight scored categories in guided mode, three lean checks (drift / continuity / prompt audit) in pro mode. Pause-with-evidence, prescribed fix path, hand back to the right specialist to regenerate.
@@ -83,8 +95,8 @@ What you get out at the end: a folder of locked references, a folder of generate
 
 | Skill | Role | Owns |
 |---|---|---|
-| **`banana-pro-director`** | Image prompts | Character outfits on white seamless (Banana Pro or Soul Cinema), 6-panel character sheets, scene plates, GPT-2 detail face shots. Enforces the locked photoreal stack. |
-| **`cinema-worldbuilder`** | Seedance video prompts | Five cinema modes with locked camera/lens/filtration/grade, per-shot runtime, diegetic audio rule, multi-shot per-shot timing. Single-paragraph output with inline Style & Mood / Dynamic / Static labels. |
+| **`banana-pro-director`** | Image prompts | Mode 0 face locks for new characters (Banana Pro / GPT-2 / Soul Cinema fork), character outfits on mid-gray seamless, 6-panel character sheets, scene plates, GPT-2 detail face shots, outfit replacement swaps. Enforces the locked cinema stack. |
+| **`cinema-worldbuilder`** | Seedance video prompts | Five cinema modes with behavior-described camera/grade, per-shot runtime, diegetic audio rule, multi-shot per-shot timing. Ten-block labeled output (Scene & Mood → Frame Map → Subject Lock → … → Capture Realism → Camera Capture) with numbered `@imageN` reference tags. |
 | **`ai-film-director`** | Pipeline orchestrator | Leads users from a one-line intention through every phase of the project. Calls the two specialists at the right moments. Pauses for Higgsfield generation. Protects against credit-burning pitfalls. Two modes: guided (seven phases) or pro (five-step loop). |
 | **`video-qa`** | QC supervisor | Audits the project against locked character/environment/prop bibles. Uses `ffmpeg` for **multi-frame extraction at 1 fps per clip** so drift within a single shot gets caught — wrong-generation prop slips, identity wobble, animation artifacts at specific moments, hand-through-object clipping. Pauses with evidence (specific frame numbers), prescribes fixes, hands back to specialists to regenerate. Two modes: guided (eight scored categories, Ship/Hold/Block verdict) or pro (drift + continuity + prompt scan, no score). Graceful fallback if ffmpeg can't be installed. |
 
@@ -106,7 +118,7 @@ If you're using the Claude desktop app, run this in **Cowork mode** — it's the
 
 - Open the Claude desktop app and switch to the **Cowork** tab (top of the left sidebar, between Chat and Code).
 - Optionally create a Project (e.g. `Video Creation`) so each film you make has its own folder + chat history.
-- Start a new task and paste the prompt template from the onboarding section above (the *"Hey, I want to use this https://github.com/A0339x/ai-film-pipeline ..."* one).
+- Start a new task and paste the prompt template from the onboarding section above (the *"Hey, I want to use this https://github.com/Gregory-Esman/ai-film-pipeline ..."* one).
 - The orchestrator clones the repo, reads `CLAUDE.md`, lays out the phase plan in the Progress sidebar, and starts asking the right questions one at a time.
 
 ### Path A.2 — Claude Code in the terminal (for developers / terminal-comfortable producers)
@@ -114,7 +126,7 @@ If you're using the Claude desktop app, run this in **Cowork mode** — it's the
 If you live in the terminal and prefer Claude Code's CLI experience, this works too. Same skills, same workflow — just a different surface.
 
 ```bash
-git clone https://github.com/A0339x/ai-film-pipeline.git
+git clone https://github.com/Gregory-Esman/ai-film-pipeline.git
 cd ai-film-pipeline
 claude
 ```
@@ -234,7 +246,7 @@ The two specialist skills (`banana-pro-director` and `cinema-worldbuilder`) come
 
 > *"The pipeline is the actual product. The video is just a demo showcasing it being used. Take them, use them, modify them, build your own off of them. I don't care."*
 
-His full project breakdown (the 133-generation, 7,500-credit post-mortem that produced the workflow patterns in this repo) lives in his [YouTube release video](https://youtu.be/sVib0X-PvsY) and the linked Notion playbook. Watch them — they're the source material.
+His full project breakdown (the 133-generation, 7,500-credit post-mortem that produced the workflow patterns in this repo) lives in his [YouTube release video](https://youtu.be/sVib0X-PvsY) and the linked Notion playbook. The 2.0 skill updates in this repo come from his [upgrade video](https://youtu.be/4TXaAnittHs) and the matching [Notion write-up](https://pyrite-mallow-3b0.notion.site/The-Claude-skills-that-run-my-AI-Cinema-workflow-got-an-UPGRADE-Here-s-Why-36d49da027d780ff928ef70a16148369). Watch them — they're the source material.
 
 The two added skills (`ai-film-director` and `video-qa`) and the workspace templates are derivative work built on top of Joey's pipeline, designed to walk first-time users through it without re-deriving the patterns from scratch.
 
@@ -294,8 +306,8 @@ For the curious — the tools the source production used and which this pipeline
 
 | Stage | Tool |
 |---|---|
-| Character faces (unlimited rerolls) | Soul Cinema |
-| Outfits / fuses / merges | Nano Banana Pro |
+| Character face locks (Mode 0) | Nano Banana Pro single-pass (default) · GPT-2 (highest fidelity, more credits) · Soul Cinema two-pass (cheap iteration) |
+| Outfits / fuses / merges / outfit swaps | Nano Banana Pro (simple fits) · Soul Cinema two-step (complex/baggy custom fits) |
 | Detail face / chest-up portraits | Higgsfield GPT-2 |
 | Video generation | Seedance 2.0 |
 | Music | Suno |

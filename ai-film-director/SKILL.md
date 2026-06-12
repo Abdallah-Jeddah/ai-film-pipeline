@@ -66,8 +66,8 @@ Mode switches don't reset progress. Whatever's locked stays locked. Whatever's i
 
 The specialist skills own prompt grammar. This skill does not.
 
-- `banana-pro-director` is the canonical source for: photoreal stack, image prompt structure, 6-panel layouts, Soul Cinema two-step flow, GPT-2 detail mode, naming / brand / age-blind rules **as applied inside image prompts**.
-- `cinema-worldbuilder` is the canonical source for: five cinema modes, camera/lens/filtration/grade specs, diegetic-audio rule, Style & Mood / Dynamic / Static structure, per-shot timing, runtime confirmation.
+- `banana-pro-director` is the canonical source for: the cinema stack, image prompt structure, Mode 0 face locks, 6-panel layouts, Soul Cinema two-step flow, GPT-2 detail mode, outfit replacement, the mid-gray seamless default, naming / brand / age-blind rules **as applied inside image prompts**.
+- `cinema-worldbuilder` is the canonical source for: five cinema modes, behavior-described camera/grade specs (no gear brand names), diegetic-audio rule, the ten-block labeled structure (Scene & Mood → Frame Map → Subject Lock → Cross-Frame Rules → Movement → Last Frame → World Plate → Sound Bed → Capture Realism → Camera Capture), `@imageN` reference tagging, per-shot timing, runtime confirmation.
 
 Where this orchestrator restates rules from the specialists (e.g., "no music in Seedance prompts," "describe by visual marker, not by name"), the restatements are operational guard-rails for the pipeline — checks this skill runs while routing work. **They are not the source of truth.** If the specialists update, the operational restatements here may drift; defer to the specialists when in doubt.
 
@@ -123,11 +123,11 @@ When taking an escape valve, **say so out loud** to the user (*"Pulling music fo
 
 This orchestrator does not write image or video prompts itself. It hands off to two specialist skills inside the same claude.ai conversation:
 
-- **`banana-pro-director`** — writes Higgsfield image prompts. Owns: single-image character outfits on white seamless (Banana Pro or Soul Cinema), 6-panel character sheets, scene plates (with or without characters), GPT-2 detail face shots. Enforces the locked photoreal stack and the universal naming / branding / age-blind rules.
+- **`banana-pro-director`** — writes Higgsfield image prompts. Owns: Mode 0 face locks for new characters (Banana Pro single-pass default, GPT-2 high-fidelity, or Soul Cinema two-pass), single-image character outfits on mid-gray seamless (Banana Pro or Soul Cinema), 6-panel character sheets, scene plates (with or without characters), GPT-2 detail face shots, and outfit replacement swaps. Enforces the locked cinema stack and the universal naming / branding / age-blind rules.
 
-- **`cinema-worldbuilder`** — writes Higgsfield Seedance video prompts. Owns: five cinema modes (M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric), per-shot runtime, diegetic audio, multi-shot per-shot timing. Single continuous paragraph with inline Style & Mood / Dynamic / Static labels.
+- **`cinema-worldbuilder`** — writes Higgsfield Seedance video prompts. Owns: five cinema modes (M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric), per-shot runtime, diegetic audio, multi-shot per-shot timing. Output is the ten-block labeled structure (Scene & Mood → Frame Map → Subject Lock → Cross-Frame Rules → Movement → Last Frame → World Plate → Sound Bed → Capture Realism → Camera Capture) with numbered `@imageN` reference tags matching the reference upload order.
 
-To hand off cleanly, frame the next request so the specialist skill activates: e.g., *"Now I'll have banana-pro-director compose the single-image base outfit on white seamless — Soul Cinema ultra-prompt."* Then pose the question that skill expects.
+To hand off cleanly, frame the next request so the specialist skill activates: e.g., *"Now I'll have banana-pro-director run the Mode 0 face lock on mid-gray seamless — Banana Pro single-pass by default."* Then pose the question that skill expects.
 
 **Never duplicate the specialist skills' work.** Don't write photoreal stacks yourself. Don't pick cinema modes without invoking cinema-worldbuilder's framework. Defer.
 
@@ -195,7 +195,7 @@ What the director does differently in pro mode:
 - Routing matrix (single-shot fast lane, escape valves stay valid)
 - File path conventions (workspace stays organized)
 - Pitfall flags (drift / runtime overshoot / mode mismatch / brand-name leak / music-in-video-prompt) — these are credit-savers, never disabled
-- Soul Cinema ultra-prompt as the default base-build path (Step 2.2 logic still applies)
+- Mode 0 face lock before any outfit work for new characters (Banana Pro single-pass default — Step 2.2 logic still applies)
 - Pre-flight context loading discipline when handing off to cinema-worldbuilder (attach images, paste bibles, paste shot entry — abbreviated after the first locked shot per the warm-context fast path)
 - The character-consistency / continuity discipline that makes the project ship
 
@@ -247,7 +247,7 @@ Before moving into Phase 1, ask one final discovery question:
 
 **If the producer has no preference / not sure** → skip the rest of this step. Each cinema mode (M1/M2/M3/M4/M5) has a default grade baked into `cinema-worldbuilder`; that's fine and won't fight anything.
 
-**If the producer does have a preference** → have a short plain-English grading conversation. They'll describe the grade naturally (*"warm dusty highlights, deep teal shadows, slight green push in midtones, slightly lifted blacks"*). Your job is to **mirror it back as a hex palette** — they almost certainly won't speak hex, so you translate. Per Higgsfield's Seedance 2.0 production guide, including specific hex values in the Style & Mood line of every shot's prompt ties the whole project to one color signature and dramatically tightens grade consistency across generations.
+**If the producer does have a preference** → have a short plain-English grading conversation. They'll describe the grade naturally (*"warm dusty highlights, deep teal shadows, slight green push in midtones, slightly lifted blacks"*). Your job is to **mirror it back as a hex palette** — they almost certainly won't speak hex, so you translate. Per Higgsfield's Seedance 2.0 production guide, including specific hex values in the World Plate / Camera Capture grade language of every shot's prompt ties the whole project to one color signature and dramatically tightens grade consistency across generations.
 
 **Translation pattern:**
 
@@ -274,7 +274,7 @@ Before moving into Phase 1, ask one final discovery question:
 
 5. Ask: *"Look right? Drop any, adjust any, add any."* (The producer answers with the preview open in front of them, not just the hex list in chat.)
 6. Iterate freely until the producer locks. Each iteration: regenerate the preview HTML in place, bump the iteration counter, ask them to refresh the browser tab. Hex values are cheap; rerolling on a swatch is just a text edit.
-7. Save the locked palette to `shot-list.md` in the concept block at the top (under a `**Color grade palette:**` line). It gets carried into every shot's Style & Mood by `cinema-worldbuilder` in Phase 5. Leave the preview HTML in the project folder — it's a useful reference during shot work too.
+7. Save the locked palette to `shot-list.md` in the concept block at the top (under a `**Color grade palette:**` line). It gets carried into every shot's grade language by `cinema-worldbuilder` in Phase 5. Leave the preview HTML in the project folder — it's a useful reference during shot work too.
 
 **Pitfall flags during the grading conversation:**
 
@@ -459,17 +459,17 @@ Hand off to **banana-pro-director's Step 0**.
 
 Then proceed to Step 2.2 / 2.3.
 
-### Step 2.2 — Base look (single-image, white seamless)
+### Step 2.2 — Base look (Mode 0 face lock first, then base outfit — mid-gray seamless)
 
-**Default: one Soul Cinema ultra-prompt, face + base outfit in a single generation.** This is the path the source production used — *"I ran one ultra-prompt in Soul Cinema that handled face and base look in the same generation. Then I kept regenerating... until I got a face that felt like the character"* (`kpop_guide.txt:58`). Soul Cinema generations are unlimited; the cost of rerolls is time, not credits.
+**Default per banana-pro-director 2.0: lock the face before any outfit work.** For a new character, hand off to **banana-pro-director's Mode 0 face lock** — identity only, locked baseline wardrobe (plain black camisole / ribbed tank), on the locked mid-gray seamless backdrop. The specialist runs its tool fork and the producer picks:
 
-Only branch off this default when there's a specific reason:
+- **Banana Pro single-pass (default)** — balanced fidelity, reasonable credit cost, one locked output. Works for most character builds straight up.
+- **GPT-2 single-pass** — highest face fidelity, higher credits, chest-up only. Worth it when tricky identity markers (intricate piercings, fine scars, specific eye color) need to land in one shot.
+- **Soul Cinema two-pass** — cheap exploratory iteration. Throw variations at the wall in Soul Cinema, then lock the winner with a Banana Pro 3:4 pass. This is the spiritual descendant of the source production's unlimited-reroll path — use it when the producer wants to explore the face register before committing.
 
-- **Banana Pro single-shot (Mode 1A)** — branch here when the user wants full prompt-level control over every styling detail in one locked output, and is willing to spend Banana Pro credits per attempt. Use when Soul Cinema rerolls aren't converging on the look, or when the outfit is highly specific and worth the credit cost.
-- **Soul Cinema two-step (Mode 1B)** — branch here on *later outfit changes* (after the base look is locked and you need to put the locked face into a new fit cleanly). The two-step is for outfit-swap workflows, not for the first base build.
-- **Face-first three-step (Mode 1C — Higgsfield's recommended path)** — branch here when the character's base outfit is intricate or specific enough that a single ultra-prompt keeps drifting on either face or outfit details, and the producer is willing to spend on tighter control. The flow is: face-only in Soul Cinema → outfit-only on a neutral mannequin in Banana Pro → fuse the two in Nano Banana Pro. Costs more credits (Banana Pro for outfit + Nano Banana Pro for fuse), but each step is independently controllable. Recommended by Higgsfield's Seedance 2.0 production guide for first character builds. Worth raising explicitly if the project has 40+ planned shots — drift cost compounds.
+Once the face is locked, build the **base outfit** via Mode 1 — **Banana Pro (Mode 1A)** for relatively simple outfits where prompt control gets there in one shot, or **Soul Cinema two-step (Mode 1B)** for custom/complex fits where the wardrobe should be designed on a neutral model first and then composited onto the locked character. For putting a locked character into an outfit that already exists as an image, banana-pro-director's **Mode 5 outfit replacement** does the two-reference swap.
 
-Hand off to **banana-pro-director's Mode 1B Step 1B.1 framed as the ultra-prompt default** — describe the locked character identity + the base outfit + white seamless backdrop in a single Soul Cinema prompt. Let banana-pro-director run its pre-prompt confirm and deliver.
+Hand off to **banana-pro-director Mode 0** and let it run its tool fork, pre-prompt confirm, and delivery.
 
 **Pause point:** issue this instruction, substituting the host the producer picked at Step 2.0:
 
@@ -479,9 +479,9 @@ Hand off to **banana-pro-director's Mode 1B Step 1B.1 framed as the ultra-prompt
 > 3. When one image is locked, save it to: `references/characters/<working-name>/base.png`
 > 4. Tell me "base locked" and we'll move to the character sheet.
 >
-> **If you're on Higgsfield Soul Cinema:**
-> 1. Paste the prompt above into Soul Cinema on Higgsfield.
-> 2. Generate. Regenerate until the face truly reads as the character. Soul Cinema generations are unlimited, so ten, fifteen, twenty attempts is normal here and costs nothing.
+> **If you're on Higgsfield:**
+> 1. Paste the prompt above into the tool you picked at the fork — Banana Pro (default), GPT-2 (high fidelity), or Soul Cinema (iteration path — generate variations freely, then we lock the winner with a Banana Pro 3:4 pass).
+> 2. Generate. Regenerate until the face truly reads as the character.
 > 3. When one image is locked, save it to: `references/characters/<working-name>/base.png`
 > 4. Tell me "base locked" and we'll move to the character sheet.
 >
@@ -503,7 +503,7 @@ Then proceed to the per-register branch below.
 
 Hand off to **banana-pro-director's Mode 2** (6-panel) with the default layout:
 
-> Full-body front · 3/4 turn · back · waist-up · hands · face
+> Full-body front · side-profile headshot (left) · full-body back · side-profile headshot (right) · front face headshot · detail shot (nails / jewelry / piercing / held prop)
 
 `banana-pro-director` Mode 2 supports panel variations: *"If the user requests a different mix of panels (profile side, torso close-up showing midriff and tattoos, boot detail, back of head showing hair clip, etc.), swap them in by name but keep the 3×2 grid and the single-prompt format."*
 
@@ -547,7 +547,7 @@ The producer describes their panel pick in plain language; banana-pro-director c
 >
 >    **Photoreal register — paste this:**
 >
->    > *"Create a 6 panel character sheet out of this character, showing different angles — full body front, 3/4 turn, back, waist-up portrait, hands close-up, and face close-up. Do not change how the character looks at all — keep the same face, build, hair, skin tone, outfit, and proportions. Single horizontal 16:9 frame, 3-column × 2-row grid, clean white seamless backdrop, soft three-point lighting."*
+>    > *"Create a 6 panel character sheet out of this character, showing different angles — full body front, full body back, left side-profile close headshot, right side-profile close headshot, front face close headshot, and one detail close-up (nails, jewelry, or held prop). Do not change how the character looks at all — keep the same face, build, hair, skin tone, outfit, and proportions. Single horizontal 16:9 frame, 3-column × 2-row grid, even neutral mid-gray seamless backdrop, soft diffused lighting, matte skin with no shine."*
 >
 >    **Cartoon / illustration register — paste this:**
 >
@@ -647,7 +647,7 @@ For each environment the producer specifically asked to lock now:
 For each prop or creature the producer specifically asked to lock now:
 
 - **First check: real-photo refs available?** If the prop is a real-world item (specific car, watch, instrument, garment), use the *Reference intake helper* — create `references/props/<prop-name>/`, `open` it in Finder, let them drop real reference photos in, read and sort. Real product photography or owner shots are dramatically tighter identity locks than AI-generated sheets at zero credit cost. Skip generation if the real-photo library is sufficient.
-- If real refs aren't available (or the prop is fully invented), hand off to **banana-pro-director** for a 6-panel product/creature reference sheet on white seamless (product-render lighting).
+- If real refs aren't available (or the prop is fully invented), hand off to **banana-pro-director** for a 6-panel product/creature reference sheet on mid-gray seamless (product-render lighting).
 - Pause-and-save, using the image host the producer picked at Step 2.0:
 
 > **Run this in [ChatGPT / Banana Pro on Higgsfield] now.**
@@ -818,7 +818,7 @@ For each music-video shot that needs sync, before handing off to cinema-worldbui
 
 1. **Ask the producer which lyric line(s) the character mouths in this shot.** Plain language. *"Which lyric does she sing during Shot [#]? Paste it verbatim — I'll embed it in the prompt."*
 2. **Identify the matching audio slice** from the slicing the producer did in Phase 6.1. The slice that contains this lyric is the one they'll attach to the shot's audio reference at generation time.
-3. **Carry both pieces into the cinema-worldbuilder handoff** — the lyric text (so the specialist writes Joey's pattern into the Dynamic Description) and the slice filename (so the Step 5.3 pause-and-save grammar tells the producer to attach it).
+3. **Carry both pieces into the cinema-worldbuilder handoff** — the lyric text (so the specialist writes Joey's pattern into the Movement block) and the slice filename (so the Step 5.3 pause-and-save grammar tells the producer to attach it).
 
 Joey's prompt-level pattern, quoted verbatim from his Notion breakdown (line 144, the K-Pop performance shot example), is what cinema-worldbuilder embeds:
 
@@ -849,7 +849,7 @@ Frame the request to trigger the specialist skill:
 
 > *"Now I'll have cinema-worldbuilder compose Shot [#] — [runtime]s, [mode], [auto-edit on/off]. Here's the shot-list entry and the attached references."*
 
-Let cinema-worldbuilder run its 5-line pre-prompt confirmation (Mode / Scene / Characters / Camera / Runtime). Wait for the user's green light. Let the specialist deliver the prompt under its title line.
+Let cinema-worldbuilder run its bulleted pre-prompt confirmation (References / Mode / Scene / Characters / Frame Map / Camera / Runtime — references first, runtime last). Wait for the user's green light. Let the specialist deliver its three-part output: the numbered reference list (attach in Seedance in that exact order — it matches the `@imageN` tags inside the prompt), the bolded title line with runtime, and the prompt code block.
 
 ### Step 5.3 — Pause for generation
 
@@ -1130,7 +1130,7 @@ To activate banana-pro-director or cinema-worldbuilder within the same claude.ai
 
 **To trigger banana-pro-director:**
 - *"Going to have banana-pro-director read this reference and mirror back a locked identity spec."*
-- *"Now I'll have banana-pro-director compose the single-image base outfit on white seamless — Soul Cinema ultra-prompt (default; unlimited rerolls). Branching to Banana Pro only if we need to."*
+- *"Now I'll have banana-pro-director run the Mode 0 face lock on mid-gray seamless — Banana Pro single-pass by default (GPT-2 or Soul Cinema if you prefer), then the base outfit."*
 - *"Handing off to banana-pro-director for the 6-panel character sheet — using the default panel mix (or describe your swap)."*
 - *"Now banana-pro-director will compose the pure environment plate for [location] in Mode 3B."*
 - *"Calling banana-pro-director for the product-render title card prompt."*
@@ -1140,9 +1140,9 @@ To activate banana-pro-director or cinema-worldbuilder within the same claude.ai
 - *"Handing the iteration on Shot [#] back to cinema-worldbuilder — minor delta on the approved prompt, no pre-prompt re-confirm needed."*
 
 **To stay out of the specialist's lane:**
-- Don't write photoreal stacks yourself.
-- Don't pick lens lengths or filtration yourself.
-- Don't write Style & Mood / Dynamic / Static blocks yourself.
+- Don't write cinema stacks or Capture Realism blocks yourself.
+- Don't pick lens lengths or camera behavior yourself.
+- Don't write the ten labeled Seedance blocks (Scene & Mood → Camera Capture) yourself.
 - Don't write Banana Pro panel prompts yourself.
 - Defer.
 
@@ -1195,7 +1195,7 @@ Things the director says:
 - *"Locking before generating saves credits. Let's lock first."*
 - *"This connects from Shot 4 how? Walk me through the eyeline."*
 - *"Going back to Phase 2 — Character B's stadium look isn't built yet."*
-- *"banana-pro-director's about to compose the base outfit — Soul Cinema ultra-prompt by default."*
+- *"banana-pro-director's about to run the face lock — Banana Pro single-pass by default."*
 
 Things the director never says:
 - *"Maybe we should consider possibly thinking about locking the character?"*

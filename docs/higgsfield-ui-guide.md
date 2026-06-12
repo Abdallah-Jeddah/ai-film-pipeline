@@ -22,8 +22,9 @@ If your shot list doesn't specifically need any of these, **ArtCraft does the sa
 Higgsfield organizes its tools as a left-rail navigation. The areas that matter for this pipeline:
 
 - **Generate / Workspace (main view)** — where you compose and run video prompts. This is where Seedance 2.0 lives.
-- **Soul Cinema** — for character face / base-look ultra-prompts (unlimited rerolls). Used in `banana-pro-director` Mode 1B.
-- **Banana Pro / Nano Banana Pro** — for outfit composites, fuses, 6-panel sheets, scene plates. Used in `banana-pro-director` Modes 1A / 1B Step 1B.2 / 1C / 3B.
+- **Soul Cinema** — for exploratory face plates (Mode 0 two-pass iteration path) and outfit-on-neutral-model builds. Used in `banana-pro-director` Mode 0 Step 0.1 and Mode 1B.
+- **Banana Pro / Nano Banana Pro** — for face locks (Mode 0 single-pass default), outfit composites, fuses, 6-panel sheets, scene plates, outfit replacement swaps. Used in `banana-pro-director` Modes 0 / 1A / 1B Step 1B.2 / 2 / 3 / 5.
+- **GPT-2** — for highest-fidelity face locks and detail face/chest-up shots (higher credit cost). Used in `banana-pro-director` Mode 0 Step 0.B and Mode 4.
 - **Library / Workspace history** — your previous generations, organized by project. ArtCraft has the equivalent.
 - **Account / Billing** — tier management. Plus / Ultra plans show your monthly generation budget here.
 
@@ -35,18 +36,18 @@ Higgsfield's generate panel is conceptually identical to ArtCraft's — same See
 
 ### Model selector
 
-Confirm **Seedance 2.0** is the selected video model. Higgsfield's Workspace can also run other models (Veo, Kling, Wan, etc.); the prompts in this pipeline are written specifically for Seedance 2.0's grammar (Style & Mood / Dynamic / Static labels, the photoreal stack, cinema-mode camera language). Switching models silently mid-project produces unpredictable drift — don't do it.
+Confirm **Seedance 2.0** is the selected video model. Higgsfield's Workspace can also run other models (Veo, Kling, Wan, etc.); the prompts in this pipeline are written specifically for Seedance 2.0's grammar (the ten labeled blocks from Scene & Mood through Camera Capture, `@imageN` reference tags, cinema-mode camera language). Switching models silently mid-project produces unpredictable drift — don't do it.
 
 ### Prompt field
 
-The main text area is where the `cinema-worldbuilder` prompt goes. Paste the entire single-paragraph prompt the orchestrator gives you, exactly as written, including the Style & Mood / Dynamic / Static labels and the hex palette if one is locked. Don't truncate — Higgsfield's prompt budget for Seedance 2.0 is generous enough to fit everything the specialist produces.
+The main text area is where the `cinema-worldbuilder` prompt goes. Paste the entire code block the specialist delivers, exactly as written — all ten labeled blocks (Scene & Mood → Camera Capture) and the inline `@imageN` tags. The tags are functional Seedance syntax: they map to the reference images you attach, in the numbered order from the delivery's reference list. Don't truncate — Higgsfield's prompt budget for Seedance 2.0 is generous enough to fit everything the specialist produces.
 
 ### Reference attachment — the "elements list"
 
 This is Higgsfield's equivalent of ArtCraft's Reference mode. Look for the **elements list** panel (sometimes labeled "References," "Images," or "Inputs" depending on UI version) attached to the Generate composer.
 
-- **Drag the locked references into the elements list** — character sheet, environment plate, prop sheet, whichever the shot calls for.
-- Higgsfield typically supports multiple reference images per generation; the exact cap depends on your tier.
+- **Drag the locked references into the elements list in the exact numbered order from cinema-worldbuilder's delivery** — bullet 1 first, bullet 2 second, and so on. The `@image1`–`@image9` tags inside the prompt map to this order; shuffling it breaks the anchoring.
+- Seedance accepts up to **9 reference images** per generation — the specialist's reference list never exceeds that.
 - For music-video lip-sync shots, the elements list is also where the **audio reference slice** goes (see `ai-film-director` Step 5.0.5 and the cinema-worldbuilder lip-sync hook). Drop the matching ~12s Suno slice alongside the image refs.
 
 ### Aspect ratio
@@ -72,7 +73,7 @@ This is the toggle that justifies the Higgsfield premium for some shots. Look fo
 
 ### Edit-and-rerun
 
-When a generation comes back almost right, Higgsfield lets you tweak the prompt in-place and rerun without re-pasting the whole thing. Useful for tightening: "the bow color is wrong" → edit the swatch hex in the Style & Mood line → rerun. ArtCraft requires a full re-paste for the same change.
+When a generation comes back almost right, Higgsfield lets you tweak the prompt in-place and rerun without re-pasting the whole thing. Useful for tightening: "the bow color is wrong" → edit the wardrobe color in the Subject Lock block → rerun. ArtCraft requires a full re-paste for the same change.
 
 Use this for surgical iterations. For a fundamentally different take, re-paste from scratch so you're not anchored on the previous draft.
 
