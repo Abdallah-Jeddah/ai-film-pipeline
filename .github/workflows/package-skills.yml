@@ -1,0 +1,38 @@
+name: Package AI Film Skills
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "banana-pro-director/**"
+      - "cinema-worldbuilder/**"
+      - "ai-film-director/**"
+      - "video-qa/**"
+      - ".github/workflows/package-skills.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create one ZIP per skill
+        shell: bash
+        run: |
+          mkdir -p dist
+          for skill in banana-pro-director cinema-worldbuilder ai-film-director video-qa; do
+            test -f "$skill/SKILL.md"
+            zip -r "dist/$skill.zip" "$skill"
+          done
+
+      - name: Upload skill ZIP files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-film-pipeline-skill-zips
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
