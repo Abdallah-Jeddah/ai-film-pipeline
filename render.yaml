@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ai-film-factory
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: factory
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FACTORY_API_KEY
+        generateValue: true
+      - key: PGSSL
+        value: "true"
+      - key: HIGGSFIELD_ENABLED
+        value: "false"
